@@ -25,9 +25,12 @@ contract Withdraw {
         return IERC20(reserve.aTokenAddress).balanceOf(address(this));
     }
 
-    function withdraw(address token, uint256 amount) public returns (uint256) {
-        uint256 withdrawn =
-            pool.withdraw({asset: token, amount: amount, to: address(this)});
+    function withdraw(address token) public returns (uint256) {
+        uint256 withdrawn = pool.withdraw({
+            asset: token,
+            amount: type(uint256).max,
+            to: address(this)
+        });
         return withdrawn;
     }
 }
